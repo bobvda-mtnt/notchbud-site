@@ -158,6 +158,19 @@
   .hero-copy { padding: 18px 0 0; }
   .eyebrow { font-size: 15px; font-weight: 600; color: var(--muted); letter-spacing: -.01em; }
   h1 { font-size: clamp(44px, 6.6vw, 84px); line-height: .98; letter-spacing: -.05em; font-weight: 700; margin: 14px auto 0; max-width: 900px; }
+  /* Rotating headline: stacked in one cell, each line blurs in and out */
+  h1.rotator { display: grid; }
+  h1.rotator .hl { grid-area: 1 / 1; opacity: 0; pointer-events: none; }
+  h1.rotator .hl > span {
+    display: block; opacity: 0;
+    transform: translateY(28px) scale(.985); filter: blur(14px);
+    transition: opacity 1.05s var(--ease), transform 1.05s var(--ease), filter 1.05s var(--ease);
+  }
+  h1.rotator .hl > span + span { transition-delay: .1s; }
+  h1.rotator .hl.is-on, h1.rotator .hl.is-off { opacity: 1; }
+  h1.rotator .hl.is-on > span { opacity: 1; transform: none; filter: none; }
+  h1.rotator .hl.is-off > span { opacity: 0; transform: translateY(-22px) scale(.995); filter: blur(14px); transition-duration: .7s; }
+  h1.rotator .hl.is-off > span + span { transition-delay: .05s; }
   .sub { font-size: clamp(18px, 2vw, 21px); color: var(--muted); max-width: 740px; margin: 20px auto 0; letter-spacing: -.01em; }
   .sub b { color: var(--ink); font-weight: 600; }
   .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
@@ -167,6 +180,7 @@
   /* ===== Section heads ===== */
   .kicker { font-size: 14px; font-weight: 600; color: var(--muted); }
   h2 { font-size: clamp(34px, 4.6vw, 56px); line-height: 1.02; letter-spacing: -.04em; font-weight: 700; margin-top: 10px; }
+  h1, h2, h3 { text-wrap: balance; }
   .lead { font-size: 19px; color: var(--muted); max-width: 600px; margin-top: 18px; letter-spacing: -.01em; }
   .centered { text-align: center; }
   .centered .lead { margin-left: auto; margin-right: auto; }
@@ -290,6 +304,16 @@
   .macsheet-close { background: none; border: 0; font: inherit; color: var(--muted); padding: 10px; cursor: pointer; }
 
   /* ===== Small screens ===== */
+  /* The open notch always fits between the wordmark and the links: on
+     narrower screens fewer links show and the card narrows to the gap. */
+  @media (max-width: 1299px) and (min-width: 641px) {
+    .bar nav .more { display: none; }
+    .notch.open { width: min(560px, calc(100vw - 380px)); }
+  }
+  @media (max-width: 899px) and (min-width: 641px) {
+    .bar nav .mid { display: none; }
+    .notch.open { width: min(560px, calc(100vw - 300px)); }
+  }
   @media (max-width: 900px) {
     .ways, .steps { grid-template-columns: 1fr; gap: 44px; }
     .caps { grid-template-columns: 1fr 1fr; }
@@ -320,7 +344,7 @@
 <header class="hero">
   <div class="bar">
     <a class="brand" href="/" aria-label="NotchBud home"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="nbm1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a7a6ce"/><stop offset=".3" stop-color="#a5aec6"/><stop offset=".52" stop-color="#c6d4c2"/><stop offset=".62" stop-color="#cfdcc9"/><stop offset=".8" stop-color="#4e4950"/><stop offset="1" stop-color="#170f16"/></linearGradient></defs><rect width="100" height="100" rx="23" fill="url(#nbm1)"/><path d="M21 0 Q26 0 26 5 V15 Q26 20 31 20 H69 Q74 20 74 15 V5 Q74 0 79 0 Z" fill="#000"/></svg><span>NotchBud</span></a>
-    <nav><a href="#how">How it works</a><a href="#safety">Safety</a><a href="#pricing">Pricing</a><a href="/NotchBud.dmg">Download</a></nav>
+    <nav><a class="more" href="#how">How it works</a><a class="more" href="#safety">Safety</a><a class="mid" href="#pricing">Pricing</a><a href="/NotchBud.dmg">Download</a></nav>
   </div>
 
   <div class="stage" aria-label="Animated example: hold fn, ask for a train to Lisbon, NotchBud finds it in Chrome and answers in the notch">
@@ -346,7 +370,11 @@
 
   <div class="wrap hero-copy">
     <div class="eyebrow">NotchBud for Mac</div>
-    <h1>A new way<br>to use Claude.</h1>
+    <h1 class="rotator" id="heroRotator">
+      <span class="hl is-on"><span>A new way</span><span>to use Claude.</span></span>
+      <span class="hl" aria-hidden="true"><span>Everything,</span><span>in your notch.</span></span>
+      <span class="hl" aria-hidden="true"><span>Stay on top</span><span>of your to-dos.</span></span>
+    </h1>
     <p class="sub">NotchBud lives in your MacBook's notch. <b>Hold fn, say what you need, let go.</b> Your own Claude does it in Chrome and your apps while you keep working.</p>
     <div class="cta">
       <a class="btn" href="/NotchBud.dmg"><svg class="apple" viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.7-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg> Download for macOS</a>
@@ -674,6 +702,26 @@ $('maccopy').addEventListener('click', e => {
 });
 document.querySelectorAll('a[href*="buy.polar.sh"]').forEach(a => a.addEventListener('click', () => gcEvent('buy-click')));
 document.querySelectorAll('a[href*="apps.apple.com"]').forEach(a => a.addEventListener('click', () => gcEvent('iphone-click')));
+
+// The headline breathes: a new line every five seconds, blurring through.
+(() => {
+  const rotator = document.getElementById('heroRotator');
+  if (!rotator || reduced) return;
+  const lines = Array.from(rotator.querySelectorAll('.hl'));
+  let on = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    const prev = lines[on];
+    on = (on + 1) % lines.length;
+    const next = lines[on];
+    prev.classList.replace('is-on', 'is-off');
+    prev.setAttribute('aria-hidden', 'true');
+    next.classList.remove('is-off');
+    next.classList.add('is-on');
+    next.removeAttribute('aria-hidden');
+    setTimeout(() => prev.classList.remove('is-off'), 950);
+  }, 5000);
+})();
 </script>
 
 <script data-goatcounter="https://notchbud.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
