@@ -128,40 +128,130 @@
   .hero { position: relative; text-align: center;
     /* The NotchBud wash: lavender into sage, fading to white by the end of the hero */
     background: linear-gradient(180deg, #a6a4c8 0%, #aeb5c5 22%, #c6d3c4 42%, #d5e1cf 54%, #e9ece5 70%, #f7f8f5 86%, #fff 100%); }
-  .stage { position: relative; height: 374px; }
-  .notch {
-    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-    width: 186px; height: 32px; border-radius: 0 0 12px 12px;
-    /* Like the app: solid black when closed (it is hardware); open, the base turns to
-       frosted glass while the veil keeps the top black and dissolves downward. */
-    background-color: #000;
-    background-image: linear-gradient(180deg, #000 0%, #000 12%, rgba(0,0,0,.55) 30%, rgba(0,0,0,.12) 48%, rgba(0,0,0,0) 62%);
-    -webkit-backdrop-filter: blur(28px) saturate(160%); backdrop-filter: blur(28px) saturate(160%);
-    transition: width .32s cubic-bezier(.3,.9,.4,1), height .32s cubic-bezier(.3,.9,.4,1), border-radius .32s cubic-bezier(.3,.9,.4,1), background-color .32s ease;
-    z-index: 10;
-  }
-  .notch.open {
-    width: min(560px, calc(100vw - 24px)); border-radius: 0 0 28px 28px;
-    transition: width .42s var(--spring), height .42s var(--spring), border-radius .42s var(--spring), background-color .42s ease;
-    background-color: rgba(13,13,17,.52);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.09), inset 0 0 0 1px rgba(255,255,255,.05), 0 44px 110px rgba(15,15,25,.3), 0 8px 30px rgba(15,15,25,.16);
-  }
-  /* concave fillets where the notch meets the top edge */
-  .notch::before, .notch::after { content: ""; position: absolute; top: 0; width: 12px; height: 12px; }
-  .notch::before { left: -12px; background: radial-gradient(circle at 0 100%, transparent 12px, #000 12.5px); }
-  .notch::after { right: -12px; background: radial-gradient(circle at 100% 100%, transparent 12px, #000 12.5px); }
-  .notch .in { height: 100%; overflow: hidden; border-radius: inherit; padding: 40px 18px 18px; opacity: 0; transition: opacity .18s; text-align: left; }
-  .notch.open .in { opacity: 1; transition: opacity .35s .12s; }
-  .grow { overflow: hidden; max-height: 0; opacity: 0; transition: max-height .5s var(--ease), opacity .35s, margin .5s var(--ease); }
-  .grow.on { max-height: 220px; opacity: 1; }
-  #hAsked.on { margin-bottom: 12px; }
+  /* ===== Hero: the real notch =====
+     Rebuilt from the app's SwiftUI (NotchRootView, BriefingCard, SimpleCard, AgentPage).
+     Units inside #nc are macOS points; JS scales the whole box to the screen. */
+  .stage { position: relative; height: 470px; overflow-x: clip; }
+  #nc { position: absolute; top: 0; left: 50%; height: 700px; transform-origin: 50% 0; pointer-events: none;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif; text-align: left; color: #fff;
+    line-height: normal; letter-spacing: 0; -webkit-font-smoothing: antialiased; }
+  #nc svg { display: block; }
+  #nc .k-house { position: absolute; left: 0; top: 0; overflow: visible; }
+  #nc .k-card { position: absolute; inset: 0; visibility: hidden; }
+  #nc .k-card.on { visibility: visible; }
+  /* one frosted body, clipped to the notch outline */
+  #nc .k-glass { position: absolute; inset: -4px 0 0 0; background: rgba(0,0,0,.40);
+    -webkit-backdrop-filter: blur(28px) saturate(1.7); backdrop-filter: blur(28px) saturate(1.7); }
+  /* the veil: solid black 26 pt past the notch, then a 114 pt fade */
+  #nc .k-veil { position: absolute; left: 0; top: -4px; width: 100%; height: 180px;
+    background: linear-gradient(#000 0px, #000 68px, rgba(0,0,0,.82) 94.5px, rgba(0,0,0,.45) 128.7px, rgba(0,0,0,.129) 157.2px, rgba(0,0,0,0) 180px); }
+  #nc .k-fold { position: absolute; inset: -4px 0 0 0; background: #000; opacity: 0; transition: opacity .08s ease-out; }
+  #nc .k-fold.on { opacity: 1; }
+  #nc .k-rim { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .22s ease-out; }
+  #nc .k-rim.on { opacity: 1; }
+  #nc .k-content { position: absolute; left: 20px; top: 0; opacity: 0; }
+  #nc .k-content.on { opacity: 1; transition: opacity .22s ease-out .06s; }
+  #nc .k-content.off { transition: opacity .08s ease-out; }
+  #nc .k-inner { position: absolute; left: 16px; right: 16px; top: 36px; display: flex; flex-direction: column; gap: 10px; }
+
+  #nc .k-hdr { display: flex; align-items: center; gap: 8px; height: 30px; }
+  #nc .k-t1 { font-size: 13px; font-weight: 600; line-height: 16px; }
+  #nc .k-t2 { font-size: 10.5px; color: rgba(255,255,255,.5); line-height: 13px; }
+  #nc .k-sp { flex: 1; }
+  #nc .k-cols { display: flex; gap: 10px; align-items: stretch; }
+  #nc .k-left { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  #nc .k-agent { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  #nc .k-right { width: 232px; flex: none; }
+  #nc.compact .k-right { display: none; }
+
+  #nc .k-bento { padding: 8px; border-radius: 14px; background: rgba(255,255,255,.08); display: flex; flex-direction: column; gap: 6px; }
+  #nc .k-bt { font-size: 11px; font-weight: 600; color: rgba(255,255,255,.6); padding: 0 4px; line-height: 14px; }
+  #nc .k-rows { display: flex; flex-direction: column; gap: 5px; }
+  #nc .k-row { position: relative; padding: 7px 8px; border-radius: 10px; background: rgba(255,255,255,.05); transition: background .22s; }
+  #nc .k-row.hov { background: rgba(255,255,255,.08); }
+  #nc .k-ti { font-size: 12px; font-weight: 600; color: rgba(255,255,255,.92); line-height: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #nc .k-ln { font-size: 11px; color: rgba(255,255,255,.6); line-height: 14px; margin-top: 1px; }
+  #nc .k-need { display: flex; align-items: flex-start; gap: 8px; }
+  #nc .k-txt { flex: 1; min-width: 0; }
+  #nc .k-lnw { position: relative; height: 15px; overflow: hidden; transition: height .22s ease-out; }
+  #nc .k-lnw .one { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity .12s; }
+  #nc .k-lnw .many { position: absolute; left: 0; top: 0; opacity: 0; color: rgba(255,255,255,.75); transition: opacity .18s; }
+  #nc .k-row.hov .k-lnw { height: 29px; }
+  #nc .k-row.hov .k-lnw .one { opacity: 0; }
+  #nc .k-row.hov .k-lnw .many { opacity: 1; }
+  #nc .k-srcw { height: 0; opacity: 0; overflow: hidden; transition: height .22s ease-out, opacity .22s ease-out; }
+  #nc .k-row.hov .k-srcw { height: 23px; opacity: 1; }
+  #nc .k-btns { display: flex; gap: 6px; flex: none; margin-top: 4px; transition: transform .18s ease-out; }
+  #nc .k-row.hov .k-btns { transform: translateY(-4px); }
+  #nc .k-cap { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 600; padding: 4.5px 10px; border-radius: 99px;
+    background: rgba(255,255,255,.12); color: rgba(255,255,255,.8); line-height: 13px; white-space: nowrap; }
+  #nc .k-cap.pro { background: rgba(255,255,255,.85); color: rgba(0,0,0,.85); }
+  #nc .k-pill { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 10.5px; font-weight: 500; padding: 3px 7px; border-radius: 99px;
+    background: rgba(255,255,255,.1); color: rgba(255,255,255,.85); line-height: 13px; }
+
+  #nc .k-sched { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 14px; background: rgba(255,255,255,.06); }
+  #nc .k-sched .ic { font-size: 13px; line-height: 1; }
+  #nc .k-mt { font-size: 11.5px; font-weight: 600; color: rgba(255,255,255,.9); line-height: 14px; }
+  #nc .k-mm { font-size: 10px; color: rgba(255,255,255,.5); line-height: 12px; font-variant-numeric: tabular-nums; }
+  #nc .k-join { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 600; padding: 4.5px 10px; border-radius: 99px;
+    background: rgba(52,199,89,.85); color: rgba(0,0,0,.85); line-height: 13px; }
+
+  #nc .k-runwrap { height: 0; opacity: 0; overflow: hidden; transition: height .45s cubic-bezier(.32,1.16,.45,1), opacity .25s; }
+  #nc .k-run { display: flex; align-items: center; gap: 7px; }
+  #nc .k-dot { position: relative; width: 6px; height: 6px; flex: none; }
+  #nc .k-dot i, #nc .k-dot u { position: absolute; inset: 0; border-radius: 50%; background: #34c759; }
+  #nc .k-dot u { background: rgba(52,199,89,.35); animation: kpulse 1.4s ease-out infinite; }
+  @keyframes kpulse { from { transform: scale(1); opacity: 1; } to { transform: scale(2); opacity: 0; } }
+  #nc .k-run .k-ti { flex: none; }
+  #nc .k-doing { position: relative; flex: 1; min-width: 0; height: 14px; overflow: hidden; font-size: 11px; color: rgba(255,255,255,.55);
+    -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); }
+  #nc .k-doing span { position: absolute; left: 0; top: 0; line-height: 14px; white-space: nowrap; opacity: 0; transition: opacity .2s; }
+  #nc .k-doing span.on { opacity: 1; }
+  #nc .k-el { font-size: 10.5px; font-weight: 500; color: rgba(255,255,255,.55); font-variant-numeric: tabular-nums; }
+  #nc .k-stop { width: 20px; height: 18px; border-radius: 99px; background: rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center; flex: none; }
+  #nc .k-bar { position: relative; height: 3px; margin-top: 5px; border-radius: 2px; background: rgba(255,255,255,.1); overflow: hidden; }
+  #nc .k-fill { position: absolute; inset: 0; background: #fff; border-radius: 2px; transform-origin: 0 50%; transform: scaleX(.04);
+    transition: transform .5s cubic-bezier(.32,1.16,.45,1); }
+
+  #nc .k-music { display: flex; align-items: center; gap: 9px; padding: 7px 10px; border-radius: 14px; background: rgba(255,255,255,.08); }
+  #nc .k-art { width: 34px; height: 34px; border-radius: 7px; flex: none; background: linear-gradient(135deg, #3a4a6b, #87a5b4 60%, #d9c8a9); }
+  #nc .k-mus-t { font-size: 11.5px; font-weight: 600; color: rgba(255,255,255,.9); line-height: 14px; white-space: nowrap; }
+  #nc .k-mus-a { font-size: 10px; color: rgba(255,255,255,.5); line-height: 12px; margin-top: 1px; white-space: nowrap; }
+  #nc .k-tr { margin-left: auto; display: flex; }
+  #nc .k-tr span { width: 22px; height: 22px; display: grid; place-items: center; }
+
+  #nc .k-todo { display: flex; flex-direction: column; gap: 4px; }
+  #nc .k-th { display: flex; font-size: 11px; font-weight: 600; color: rgba(255,255,255,.6); padding: 0 4px 2px; line-height: 14px; }
+  #nc .k-th .n { margin-left: auto; font-size: 10px; font-weight: 500; color: rgba(255,255,255,.4); font-variant-numeric: tabular-nums; }
+  #nc .k-td { display: flex; align-items: center; gap: 8px; height: 24px; padding: 0 8px; border-radius: 8px; background: rgba(255,255,255,.05);
+    font-size: 11.5px; color: rgba(255,255,255,.88); white-space: nowrap; overflow: hidden; }
+  #nc .k-td .c { width: 12px; height: 12px; border-radius: 50%; border: 1.2px solid rgba(255,255,255,.45); flex: none; }
+  #nc .k-td.done { color: rgba(255,255,255,.4); text-decoration: line-through; }
+  #nc .k-td.done .c { border: none; background: #34c759; }
+  #nc .k-td.add { color: rgba(255,255,255,.3); background: rgba(255,255,255,.03); }
+
+  #nc .k-ask { position: relative; display: flex; align-items: center; gap: 8px; padding: 7px 6px 7px 14px; border-radius: 17px; background: rgba(255,255,255,.08); }
+  #nc .k-ring { position: absolute; inset: 0; border-radius: 17px; border: 1px solid rgba(255,255,255,.55); opacity: 0; transition: opacity .2s; }
+  #nc .k-ph { flex: 1; min-width: 0; position: relative; height: 18px; font-size: 12.5px; line-height: 18px; color: rgba(255,255,255,.3); white-space: nowrap; overflow: hidden; }
+  #nc .k-live { position: absolute; left: 0; top: 0; color: rgba(255,255,255,.95); font-weight: 500; opacity: 0; }
+  #nc .k-caret { display: inline-block; width: 1.5px; height: 13px; background: #fff; vertical-align: -2px; margin-left: 1px; animation: blink 1s steps(1) infinite; }
+  #nc .k-hint { font-size: 10.5px; color: rgba(255,255,255,.35); padding-right: 6px; white-space: nowrap; }
+  #nc .k-lvl { display: none; gap: 2.5px; align-items: center; width: 34px; height: 18px; justify-content: center; }
+  #nc .k-lvl i { width: 3px; height: 18px; border-radius: 2px; background: #fff; transform: scaleY(.17); animation: klvl .9s ease-in-out infinite; }
+  #nc .k-lvl i:nth-child(2) { animation-delay: -.2s; } #nc .k-lvl i:nth-child(3) { animation-delay: -.45s; }
+  #nc .k-lvl i:nth-child(4) { animation-delay: -.1s; } #nc .k-lvl i:nth-child(5) { animation-delay: -.6s; }
+  @keyframes klvl { 0%, 100% { transform: scaleY(.17); } 50% { transform: scaleY(.85); } }
+  #nc .k-ask.live .k-ring { opacity: 1; }
+  #nc .k-ask.live .k-ph > span:first-child { opacity: 0; }
+  #nc .k-ask.live .k-live { opacity: 1; }
+  #nc .k-ask.live .k-lvl { display: flex; }
+  #nc .k-ask.live .k-hint { display: none; }
+
   .fnhint {
-    position: absolute; left: 0; right: 0; top: 46px; display: flex; transition: top .45s var(--ease); justify-content: center; align-items: center; gap: 10px;
-    font-size: 14px; color: var(--muted); font-weight: 500;
+    position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; align-items: center; gap: 10px;
+    font-size: 14px; color: var(--muted); font-weight: 500; opacity: 0; transition: opacity .3s;
   }
-  @media (min-width: 901px) {
-    .fnhint { left: calc(50% + 300px); right: auto; justify-content: flex-start; }
-  }
+  .fnhint.side { right: auto; justify-content: flex-start; }
   .key {
     display: inline-grid; place-items: center; width: 40px; height: 36px; border-radius: 8px;
     background: #fff; border: 1px solid #d9d9d9; box-shadow: 0 2px 0 #d0d0d0; font-size: 13px; font-weight: 600; color: var(--ink);
@@ -337,7 +427,6 @@
     .bar .menu { display: block; }
   }
   @media (min-width: 641px) and (max-width: 1340px) {
-    .notch.open { width: min(560px, calc(100vw - 150px)); }
   }
   @media (max-width: 900px) { .bar .brand span { display: none; } }
 
@@ -375,8 +464,6 @@
     section { margin-top: 96px; }
     .bar { display: none; }
     .wide-only { display: none; }
-    .stage { height: 440px; }
-    .notch .in { padding: 38px 14px 14px; }
     .caps { grid-template-columns: 1fr; }
     .safe { padding: 56px 22px; border-radius: 24px; }
     .price { padding: 30px 24px; }
@@ -400,25 +487,65 @@
     <details class="menu"><summary aria-label="Menu"><i></i><i></i></summary><div class="menu-pop"><a href="#how">How it works</a><a href="#safety">Safety</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="/NotchBud.dmg" class="dl">Download</a></div></details>
   </div>
 
-  <div class="stage" aria-label="Animated example: hold fn, ask for a train to Lisbon, NotchBud finds it in Chrome and answers in the notch">
-    <div class="notch" id="hNotch">
-      <div class="in nb" id="hIn">
-        <div class="head"><span><b>Thu 17 Dec</b> <span class="muted wide-only">· 3 meetings</span></span><span class="row"><span class="muted">10:30 Design review</span><span class="join">Join</span></span></div>
-        <div class="grow" id="hAsked">
-          <div class="lbl"><span>💬 Asked</span><span id="hState">Running</span></div>
-          <div class="tile">
-            <div id="hQ">Find the fastest train to Lisbon on Friday morning and put it in my calendar</div>
-            <div class="status" id="hStatus"><span class="spin"></span><span id="hStep">Opening cp.pt in Chrome</span></div>
-            <div class="grow" id="hA"><div class="answer">08:12 Alfa Pendular, 2h 49m. It's in your calendar, and the tickets are open in Chrome for you to pay.</div></div>
+  <div class="stage" id="ncStage" aria-label="Animated example: the NotchBud card opens out of the MacBook notch. Hold fn and ask for a job; Claude runs it step by step while requests wait under Needs you.">
+    <div id="nc" aria-hidden="true">
+      <svg class="k-house" id="ncHouse" width="760" height="40"><path id="ncHousePath" fill="#000"/></svg>
+      <div class="k-card" id="ncCard">
+        <div class="k-glass"></div><div class="k-veil"></div><div class="k-fold" id="ncFold"></div>
+        <svg class="k-rim" id="ncRimSvg" width="760" height="700"><defs><linearGradient id="ncRimG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".1" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".16"/>
+          <stop offset=".65" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient></defs>
+          <path id="ncRim" fill="none" stroke="url(#ncRimG)" stroke-width="1"/></svg>
+        <div class="k-content" id="ncContent"><div class="k-inner" id="ncInner">
+          <div class="k-hdr">
+            <svg viewBox="0 0 12 12" width="13" height="13"><circle cx="6" cy="6" r="2.4" fill="#fff"/><g fill="#fff"><rect x="5.45" y=".4" width="1.1" height="2" rx=".55"/><rect x="5.45" y=".4" width="1.1" height="2" rx=".55" transform="rotate(45 6 6)"/><rect x="5.45" y=".4" width="1.1" height="2" rx=".55" transform="rotate(90 6 6)"/><rect x="5.45" y=".4" width="1.1" height="2" rx=".55" transform="rotate(135 6 6)"/><rect x="5.45" y=".4" width="1.1" height="2" rx=".55" transform="rotate(180 6 6)"/><rect x="5.45" y=".4" width="1.1" height="2" rx=".55" transform="rotate(225 6 6)"/><rect x="5.45" y=".4" width="1.1" height="2" rx=".55" transform="rotate(270 6 6)"/><rect x="5.45" y=".4" width="1.1" height="2" rx=".55" transform="rotate(315 6 6)"/></g></svg>
+            <div><div class="k-t1">Today</div><div class="k-t2" id="ncDate">Friday 18 December</div></div>
+            <div class="k-sp"></div>
+            <svg viewBox="0 0 12 12" width="11" height="11"><circle cx="6" cy="6" r="3.3" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.5"/><circle cx="6" cy="6" r="1.2" fill="rgba(255,255,255,.7)"/></svg>
           </div>
-        </div>
-        <div class="lbl"><span>✅ Today</span><span>1/2</span></div>
-        <div class="todo done"><span class="check on"></span><span>Send invoice to Atelier Nord</span></div>
-        <div class="todo"><span class="check"></span><span>Export Q1 deck as PDF</span></div>
-        <div class="ask" id="hAsk"><span class="txt" id="hTxt">Ask NotchBud or give it a job…</span><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span class="mic"><svg viewBox="0 0 24 24"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 1 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.6a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.9V20H8.5a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2H13v-2.7a6 6 0 0 0 5-5.9Z"/></svg></span></div>
+          <div class="k-cols">
+            <div class="k-left">
+              <div class="k-sched"><div class="ic">📅</div><div><div class="k-mt">Design review</div><div class="k-mm">10:30 · in 12 min</div></div>
+                <div class="k-join"><svg viewBox="0 0 12 12" width="9" height="9"><rect x="1" y="3" width="7" height="6" rx="1.4" fill="rgba(0,0,0,.85)"/><path d="M8.5 5.4 L11 4 V8 L8.5 6.6 Z" fill="rgba(0,0,0,.85)"/></svg>Join</div></div>
+              <div class="k-agent">
+                <div class="k-bento"><div class="k-bt">👋 Needs you</div><div class="k-rows">
+                  <div class="k-row" id="ncN1"><div class="k-need"><div class="k-txt"><div class="k-ti">Send Sofie the signed contract</div>
+                    <div class="k-lnw"><div class="k-ln one">Sofie asked by mail this morning.</div><div class="k-ln many">Sofie asked by mail: she needs the signed contract before Friday.</div></div>
+                    <div class="k-srcw"><span class="k-pill"><svg viewBox="0 0 12 12" width="10" height="10"><rect x="1.2" y="2.6" width="9.6" height="6.8" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1.8 3.4 L6 6.6 L10.2 3.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>From Gmail · Sofie<svg viewBox="0 0 12 12" width="9" height="9"><path d="M3.5 8.5 L8.5 3.5 M4 3.5 H8.5 V8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+                    <div class="k-btns"><span class="k-cap pro"><svg viewBox="0 0 12 12" width="8.5" height="8.5"><path d="M2 6.5 L5 9.5 L10.5 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Approve</span><span class="k-cap">Reply…</span></div></div></div>
+                  <div class="k-row"><div class="k-need"><div class="k-txt"><div class="k-ti">Book a call with Atelier Nord</div>
+                    <div class="k-lnw"><div class="k-ln one">Marie asked in #studio for next week.</div></div></div>
+                    <div class="k-btns"><span class="k-cap pro"><svg viewBox="0 0 12 12" width="8.5" height="8.5"><path d="M2 6.5 L5 9.5 L10.5 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Approve</span><span class="k-cap">Reply…</span></div></div></div>
+                </div></div>
+                <div class="k-runwrap" id="ncRunWrap"><div class="k-bento"><div class="k-bt">⚙️ Running</div><div class="k-rows">
+                  <div class="k-row"><div class="k-run"><div class="k-dot"><u></u><i></i></div><div class="k-ti">Export the Q1 deck as a PDF</div>
+                    <div class="k-doing" id="ncSteps"><span class="on">Opening Q1 deck.key</span><span>Exporting 24 slides as PDF</span><span>Checking the PDF · 4.8 MB</span><span>Replying to Joris with the file</span></div>
+                    <div class="k-el" id="ncClock">0:00</div><div class="k-stop"><svg viewBox="0 0 12 12" width="9" height="9"><rect x="3" y="3" width="6" height="6" rx="1.2" fill="rgba(255,255,255,.7)"/></svg></div></div>
+                    <div class="k-bar"><div class="k-fill" id="ncBar"></div></div></div>
+                </div></div></div>
+              </div>
+              <div class="k-music"><div class="k-art"></div><div><div class="k-mus-t">Slow Mornings</div><div class="k-mus-a">Lina Rowe</div></div>
+                <div class="k-tr">
+                  <span><svg viewBox="0 0 12 12" width="10" height="10"><path d="M6 3 L1.5 6 L6 9 Z M10.5 3 L6 6 L10.5 9 Z" fill="rgba(255,255,255,.65)"/></svg></span>
+                  <span><svg viewBox="0 0 12 12" width="12" height="12"><path d="M3.3 2.5h1.9v7H3.3z M6.8 2.5h1.9v7H6.8z" fill="rgba(255,255,255,.65)"/></svg></span>
+                  <span><svg viewBox="0 0 12 12" width="10" height="10"><path d="M1.5 3 L6 6 L1.5 9 Z M6 3 L10.5 6 L6 9 Z" fill="rgba(255,255,255,.65)"/></svg></span>
+                  <span><svg viewBox="0 0 12 12" width="10" height="10"><path d="M1 4.5h2l3-2.5v8l-3-2.5H1z" fill="rgba(255,255,255,.65)"/><path d="M8 4.3a2.4 2.4 0 0 1 0 3.4 M9.6 2.8a4.5 4.5 0 0 1 0 6.4" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="1.1" stroke-linecap="round"/></svg></span>
+                </div></div>
+            </div>
+            <div class="k-right"><div class="k-todo"><div class="k-th">✅ Today<span class="n">2/5</span></div>
+              <div class="k-td"><span class="c"></span>Final pass on the end card</div>
+              <div class="k-td"><span class="c"></span>Approve the print proof</div>
+              <div class="k-td"><span class="c"></span>Reply to the venue quote</div>
+              <div class="k-td done"><span class="c"></span>Book the studio for Thursday</div>
+              <div class="k-td done"><span class="c"></span>Prep the 10:30 review</div>
+              <div class="k-td add">Add a to-do…</div></div></div>
+          </div>
+          <div class="k-ask" id="ncAsk"><div class="k-ring"></div><div class="k-ph"><span>Ask NotchBud or give it a job…</span><span class="k-live" id="ncLive"></span></div>
+            <div class="k-lvl"><i></i><i></i><i></i><i></i><i></i></div><span class="k-hint">hold fn to talk</span></div>
+        </div></div>
       </div>
     </div>
-    <div class="fnhint" aria-hidden="true"><span class="key" id="hKey">fn</span><span id="hHint">Hold fn and talk</span></div>
+    <div class="fnhint" id="ncFn" aria-hidden="true"><span class="key" id="hKey">fn</span><span id="hHint">Hold fn and talk</span></div>
   </div>
 
   <div class="wrap hero-copy">
@@ -702,58 +829,196 @@ async function typeWords(el, text, ms) {
   }
 }
 
-// ===== Hero: hold fn, talk, let go, it runs, it answers =====
-const hNotch = $('hNotch'), hIn = $('hIn'), hAsk = $('hAsk'), hTxt = $('hTxt'), hKey = $('hKey'), hHint = $('hHint');
-const hAsked = $('hAsked'), hState = $('hState'), hStatus = $('hStatus'), hStep = $('hStep'), hA = $('hA');
-const placeholder = 'Ask NotchBud or give it a job…';
-const ask = 'Find the fastest train to Lisbon on Friday morning and put it in my calendar';
+// ===== Hero: the real notch =====
+// The card from the app (NotchRootView, BriefingCard, SimpleCard, AgentPage),
+// in macOS points. Opens on spring(0.38, 0.18), folds back as one black piece
+// on spring(0.3, 0), like the app.
+const nc = (() => {
+  const box = $('nc'), card = $('ncCard'), housePath = $('ncHousePath'), house = $('ncHouse'), rimSvg = $('ncRimSvg'), rim = $('ncRim');
+  const fold = $('ncFold'), content = $('ncContent'), inner = $('ncInner'), stage = $('ncStage'), fn = $('ncFn');
+  // 16" MacBook Pro: notch 220 x 38 pt. NotchBud rests on it minus 1 pt each side and bottom,
+  // with bottom corners 0.34 x its height and top ears 0.13 x.
+  const NOTCH = { w: 220, h: 38 }, REST = { w: 218, h: 37, rb: 12.92, rt: 4.94 };
+  const s = { ...REST, y: 0 };
+  let CW = 720, BW = 760, S = 1, open = false, follow = false, gen = 0, side = true;
 
-const hFn = document.querySelector('.fnhint');
-function fit() {
-  const h = hNotch.classList.contains('open') ? hAsk.offsetTop + hAsk.offsetHeight + 18 : 32;
-  hNotch.style.height = h + 'px';
-  const wide = innerWidth > 900;
-  hFn.style.top = (wide && h > 32 ? h - 47 : h + 18) + 'px';
-  hFn.style.opacity = h > 32 ? 1 : 0;
-}
-function fitSoon() { fit(); setTimeout(fit, 180); setTimeout(fit, 360); setTimeout(fit, 560); setTimeout(fit, 800); }
-
-function heroFinal() {
-  hNotch.classList.add('open'); hAsked.classList.add('on'); hA.classList.add('on');
-  hStatus.style.display = 'none'; hState.textContent = 'Done'; hHint.textContent = 'Hold fn and talk';
-  fit();
-}
-
-let firstRun = true;
-async function heroLoop() {
-  // reset: the card keeps today's calendar and to-dos, the last ask folds away
-  hAsked.classList.remove('on'); hA.classList.remove('on'); hStatus.style.display = '';
-  hState.textContent = 'Running'; hTxt.textContent = placeholder; hAsk.classList.remove('live');
-  hKey.classList.remove('down'); hHint.textContent = 'Hold fn and talk';
-  if (firstRun) {
-    firstRun = false; fit(); await sleep(700);
-    hNotch.classList.add('open');
+  function spring(d, bounce = 0) {
+    const z = Math.max(0.05, 1 - bounce), w = (2 * Math.PI) / d, wd = w * Math.sqrt(Math.max(0, 1 - z * z));
+    const x = t => z >= 1 ? 1 - Math.exp(-w * t) * (1 + w * t)
+      : 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t));
+    const T = (z >= 1 ? 9.2 : 6.9) / (z * w), end = x(T);
+    return { T, ease: p => (p >= 1 ? 1 : x(p * T) / end) };
   }
-  fitSoon(); await sleep(1600);
-  // fn down: the Ask bar listens and fills with your words
-  hKey.classList.add('down'); hHint.textContent = 'Listening';
-  hAsk.classList.add('live'); hTxt.textContent = '';
-  await sleep(300);
-  await typeWords(hTxt, ask, 150);
-  await sleep(600);
-  // let go: the request moves up and runs
-  hKey.classList.remove('down'); hHint.textContent = 'Let go. Claude takes it from here';
-  hAsk.classList.remove('live'); hTxt.textContent = placeholder;
-  hAsked.classList.add('on'); fitSoon();
-  for (const s of ['Opening cp.pt in Chrome', 'Comparing Friday departures', 'Adding 08:12 to Calendar']) {
-    hStep.textContent = s; await sleep(1500);
+  // The notch outline: ears flare out at the top, starting 4 pt above the edge so it sits flush.
+  function path(w, h, rb, rt) {
+    const cx = BW / 2, l = cx - w / 2, r = cx + w / 2, b = h;
+    rb = Math.min(rb, h / 2, w / 2);
+    return `M${l - rt},-4 L${l - rt},0 Q${l},0 ${l},${rt} L${l},${b - rb} Q${l},${b} ${l + rb},${b} ` +
+      `L${r - rb},${b} Q${r},${b} ${r},${b - rb} L${r},${rt} Q${r},0 ${r + rt},0 L${r + rt},-4 Z`;
   }
-  hStatus.style.display = 'none'; hState.textContent = 'Done'; hA.classList.add('on'); fitSoon();
-  hHint.textContent = 'The answer lands in the notch';
-  await sleep(5200);
+  function draw() {
+    const p = path(s.w, s.h, s.rb, s.rt);
+    card.style.clipPath = `path('${p}')`;
+    rim.setAttribute('d', p);
+    content.style.transform = `translateY(${s.y}px)`;
+    placeHint();
+  }
+  const cardH = () => 36 + inner.offsetHeight + 22;
+  function tween(d, ease, f) {
+    const id = ++gen;
+    return new Promise(res => {
+      const t0 = performance.now();
+      const step = now => {
+        if (id !== gen) return res();
+        const p = Math.min(1, (now - t0) / 1000 / d);
+        f(ease(p)); p < 1 ? requestAnimationFrame(step) : res();
+      };
+      requestAnimationFrame(step);
+    });
+  }
+  // While open, the card follows its content, as SwiftUI sizes it.
+  let last = 0;
+  function tick(now) {
+    if (follow) {
+      const dt = Math.min(0.05, (now - last) / 1000 || 0.016), t = cardH();
+      s.h += (t - s.h) * (1 - Math.exp(-dt / 0.07));
+      draw();
+    }
+    last = now; requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  function placeHint() {
+    const vw = stage.clientWidth, bottom = s.h * S;
+    if (side) { fn.style.left = (vw / 2 + (CW / 2) * S + 22) + 'px'; fn.style.top = Math.max(8, bottom - 46) + 'px'; }
+    else fn.style.top = (bottom + 16) + 'px';
+    fn.style.opacity = s.h > 80 ? 1 : 0;
+  }
+  function layout() {
+    const vw = stage.clientWidth;
+    const compact = vw < 760;
+    S = compact ? Math.min(0.9, (vw - 12) / 400) : Math.min(1, (vw - 40) / 720);
+    CW = compact ? Math.floor((vw - 16) / S) : 720;
+    BW = CW + 40;
+    box.classList.toggle('compact', compact);
+    box.style.width = BW + 'px';
+    box.style.transform = `translateX(-50%) scale(${S})`;
+    house.setAttribute('width', BW); rimSvg.setAttribute('width', BW);
+    housePath.setAttribute('d', path(NOTCH.w, NOTCH.h, REST.rb, REST.rt));
+    content.style.width = CW + 'px';
+    // The stage holds the tallest card of the loop: the one with Running shown.
+    const rw = $('ncRunWrap'), oh = rw.style.height;
+    rw.style.transition = 'none'; rw.style.height = 'auto';
+    const tall = cardH();
+    rw.style.height = oh; rw.offsetHeight; rw.style.transition = '';
+    side = !compact && vw / 2 + 360 * S + 22 + 210 < vw;
+    fn.classList.toggle('side', side);
+    stage.style.height = Math.round(tall * S + (side ? 28 : 70)) + 'px';
+    if (open) s.w = CW;
+    draw();
+  }
+
+  async function show() {
+    open = true; follow = false;
+    card.classList.add('on'); fold.classList.remove('on');
+    const H = cardH(), sp = spring(0.38, 0.18), from = { ...s, y: -H * 0.45 };
+    content.classList.remove('off'); content.classList.add('on');
+    setTimeout(() => rimSvg.classList.add('on'), 300);
+    await tween(sp.T, sp.ease, e => {
+      s.w = from.w + (CW - from.w) * e; s.h = from.h + (H - from.h) * e;
+      s.rb = from.rb + (22 - from.rb) * e; s.rt = from.rt + (10 - from.rt) * e; s.y = from.y * (1 - e);
+      draw();
+    });
+    follow = true;
+  }
+  async function hide() {
+    follow = false; open = false;
+    rimSvg.classList.remove('on');
+    content.classList.remove('on'); content.classList.add('off');
+    fold.classList.add('on');
+    const sp = spring(0.3, 0), from = { ...s }, y1 = -s.h * 0.45;
+    setTimeout(() => card.classList.remove('on'), 600);
+    await tween(sp.T, sp.ease, e => {
+      s.w = from.w + (REST.w - from.w) * e; s.h = from.h + (REST.h - from.h) * e;
+      s.rb = from.rb + (REST.rb - from.rb) * e; s.rt = from.rt + (REST.rt - from.rt) * e; s.y = y1 * e;
+      draw();
+    });
+    await sleep(300);
+  }
+  function snapOpen() {
+    open = true; card.classList.add('on'); content.classList.add('on'); rimSvg.classList.add('on');
+    Object.assign(s, { w: CW, h: cardH(), rb: 22, rt: 10, y: 0 }); follow = true; draw();
+  }
+  addEventListener('resize', layout);
+  layout(); draw();
+  return { show, hide, snapOpen, layout };
+})();
+
+{
+  const ask = $('ncAsk'), live = $('ncLive'), key = $('hKey'), hint = $('hHint');
+  const runWrap = $('ncRunWrap'), steps = Array.from($('ncSteps').children), clock = $('ncClock'), bar = $('ncBar'), n1 = $('ncN1');
+  const words = 'Export the Q1 deck as a PDF and send it to Joris';
+  const d = new Date();
+  $('ncDate').textContent = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+
+  let clockT = null;
+  function runClock(on) {
+    clearInterval(clockT);
+    let sec = 0; clock.textContent = '0:00';
+    if (on) clockT = setInterval(() => { sec++; clock.textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`; }, 1000);
+  }
+  function step(i) { steps.forEach((s, j) => s.classList.toggle('on', j === i)); }
+  function running(on) {
+    runWrap.style.height = on ? runWrap.scrollHeight + 'px' : '0px';
+    runWrap.style.opacity = on ? 1 : 0;
+  }
+  async function type(text, ms) {
+    const parts = text.split(' '), caret = '<span class="k-caret"></span>';
+    for (let i = 0; i < parts.length; i++) { live.innerHTML = parts.slice(0, i + 1).join(' ') + caret; await sleep(ms + Math.random() * 80); }
+  }
+  function reset() {
+    running(false); step(0); bar.style.transform = 'scaleX(.04)'; runClock(false);
+    ask.classList.remove('live'); live.textContent = ''; n1.classList.remove('hov');
+    key.classList.remove('down'); hint.textContent = 'Hold fn and talk';
+  }
+
+  async function heroLoop() {
+    reset();
+    await sleep(700);
+    await nc.show();
+    await sleep(1000);
+    // a request waits: hover reads it in full and shows where it came from
+    n1.classList.add('hov'); hint.textContent = 'Hover a request to read it in full';
+    await sleep(2600);
+    n1.classList.remove('hov'); hint.textContent = 'Hold fn and talk';
+    await sleep(900);
+    // fn down: the Ask bar listens and fills with your words
+    key.classList.add('down'); hint.textContent = 'Listening';
+    ask.classList.add('live');
+    await sleep(300);
+    await type(words, 140);
+    await sleep(500);
+    // let go: Claude takes it, live under Running
+    key.classList.remove('down'); hint.textContent = 'Let go. Claude takes it from here';
+    ask.classList.remove('live'); live.textContent = '';
+    running(true); runClock(true);
+    await sleep(500); bar.style.transform = 'scaleX(.18)';
+    await sleep(1100); step(1); bar.style.transform = 'scaleX(.42)';
+    await sleep(1000); bar.style.transform = 'scaleX(.71)';
+    await sleep(500); step(2);
+    await sleep(900); bar.style.transform = 'scaleX(.86)';
+    await sleep(600); step(3);
+    await sleep(1200); bar.style.transform = 'scaleX(1)';
+    await sleep(700);
+    running(false); runClock(false); hint.textContent = 'Done. You never left your work';
+    await sleep(2200);
+    await nc.hide();
+    await sleep(900);
+  }
+
+  if (reduced) { step(1); running(true); bar.style.transform = 'scaleX(.42)'; nc.snapOpen(); }
+  else whileVisible($('ncStage'), heroLoop);
 }
-if (reduced) heroFinal(); else whileVisible(hNotch.parentElement, heroLoop);
-addEventListener('resize', fit);
 
 // ===== Way 1: live voice text =====
 const wTxt = $('wTxt'), wKey = $('wKey'), wHint = $('wHint'), wAsk = $('wAsk');
