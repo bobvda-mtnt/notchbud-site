@@ -414,19 +414,16 @@
   @media (prefers-reduced-motion: reduce) { .scr .ptr { animation: none; } }
 
   /* ===== iPhone ===== */
-  .phone { width: 300px; height: 600px; margin: 0 auto; border-radius: 54px; background: #1c1c1e; padding: 11px; box-shadow: 0 30px 70px rgba(0,0,0,.18), inset 0 0 0 1.5px #3a3a3c; }
-  .phone-screen { height: 100%; border-radius: 44px; background: #000; padding: 58px 16px 18px; position: relative; display: flex; flex-direction: column; }
-  .phone-island { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 96px; height: 28px; border-radius: 20px; background: #0d0d0d; }
-  .phone-title { font-size: 26px; font-weight: 700; letter-spacing: -.03em; }
-  .phone-sub { font-size: 12px; color: rgba(255,255,255,.5); margin: 2px 2px 16px; display: flex; align-items: center; gap: 6px; }
-  .phone-sub .dot { width: 6px; height: 6px; border-radius: 50%; background: #8c86d6; }
+  .iphone { position: relative; width: min(300px, 78vw); aspect-ratio: 1 / 2; margin: 0 auto; filter: drop-shadow(0 30px 40px rgba(0,0,0,.16)); }
+  .iphone-screen { position: absolute; left: 5.73%; top: 1.875%; width: 88.55%; height: 96.26%; object-fit: cover; border-radius: 13.18% / 6.06%; background: #2b2233; }
+  .iphone-frame { position: absolute; inset: 0; width: 100%; height: 100%; }
   #iphone .cta { justify-content: flex-start; margin-top: 30px; }
   .iph { display: grid; gap: 14px; margin-top: 26px; }
   .iph div { display: grid; gap: 2px; font-size: 16px; }
   .iph b { font-weight: 600; letter-spacing: -.01em; }
   .iph span { color: var(--muted); }
   .cap p a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
-  @media (max-width: 900px) { .split.flip .phone { order: 2; } #iphone .cta { justify-content: flex-start; } }
+  @media (max-width: 900px) { .split.flip .iphone { order: 2; } #iphone .cta { justify-content: flex-start; } }
 
   /* ===== Plans ===== */
   .plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 56px; text-align: left; }
@@ -724,19 +721,12 @@
 
 <section id="iphone" class="wrap">
   <div class="split flip">
-    <div class="phone" aria-label="Example: the NotchBud iPhone app with a request to approve, a running job and a finished one">
-      <div class="phone-screen nb">
-        <div class="phone-island"></div>
-        <div class="phone-title">NotchBud</div>
-        <div class="phone-sub"><span class="dot"></span>Your Mac · lid closed, working</div>
-        <div class="lbl"><span>👋 Needs you</span><span>1</span></div>
-        <div class="tile"><div class="src">Gmail · Joris Peeters</div><div style="margin-top:3px">Send Joris the signed contract</div><div class="acts"><span class="yes">Yes</span><span>No</span></div></div>
-        <div class="lbl" style="margin-top:14px"><span>⚙️ Running</span><span>1 min</span></div>
-        <div class="tile"><div>Find the Q1 deck and send it to me</div><div class="status"><span class="spin"></span>Found Q1 deck.pdf, sending</div></div>
-        <div class="lbl" style="margin-top:14px"><span>✅ Done</span><span>15:42</span></div>
-        <div class="tile"><div>Export the promo stills</div><div class="src" style="margin-top:3px">24 files in the client folder</div></div>
-        <div class="ask" style="margin-top:auto"><span class="txt">Ask your Mac…</span><span class="mic"><svg viewBox="0 0 24 24"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 1 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.6a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.9V20H8.5a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2H13v-2.7a6 6 0 0 0 5-5.9Z"/></svg></span></div>
-      </div>
+    <div class="iphone">
+      <video class="iphone-screen" muted loop playsinline preload="none" poster="iphone-poster.jpg" width="750" height="1630" aria-hidden="true">
+        <source data-src="iphone-screen.webm" type="video/webm">
+        <source data-src="iphone-screen.mp4" type="video/mp4">
+      </video>
+      <img class="iphone-frame" src="iphone-frame.png" srcset="iphone-frame@1x.png 300w, iphone-frame.png 600w" sizes="(max-width: 400px) 78vw, 300px" width="600" height="1200" loading="lazy" alt="NotchBud on iPhone: an ask answered by your Mac, and a request waiting for your OK">
     </div>
     <div>
       <span class="kicker">iPhone app</span>
@@ -1248,5 +1238,15 @@ document.querySelectorAll('a[href*="apps.apple.com"]').forEach(a => a.addEventLi
 </script>
 
 <script data-goatcounter="https://notchbud.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+(() => {
+  const v = document.querySelector('.iphone-screen');
+  if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const go = () => { v.querySelectorAll('source[data-src]').forEach(x => x.src = x.dataset.src); v.load(); v.play().catch(() => {}); };
+  if (!('IntersectionObserver' in window)) return go();
+  const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: '400px' });
+  io.observe(v);
+})();
+</script>
 </body>
 </html>
