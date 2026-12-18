@@ -24,7 +24,7 @@
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NotchBud","item":"https://notchbud.com/"},{"@type":"ListItem","position":2,"name":"Skydive for Claude","item":"https://notchbud.com/skydive-for-claude/"}]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a Skydive for Claude?", "acceptedAnswer": {"@type": "Answer", "text": "That's what NotchBud is built for: Claude Code, on your own Claude account, that sees and uses your Mac. You talk to it from the notch by holding fn, or type in the Ask bar."}}, {"@type": "Question", "name": "Can I use it in Europe?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. NotchBud works wherever you can use Claude Code. It's a direct download for Macs on macOS 26 or later, signed and notarized by Apple."}}, {"@type": "Question", "name": "Do I need another AI subscription?", "acceptedAnswer": {"@type": "Answer", "text": "No. NotchBud runs on your own Claude plan, so requests count toward it like any Claude Code session. NotchBud itself starts with 7 days free, then €9 a month, €79 a year or €199 once. Subscribe before 17 January and the year is €49, for as long as you stay subscribed."}}, {"@type": "Question", "name": "Does NotchBud see my work?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your requests go from Claude Code on your Mac to Anthropic, under your own Claude account. NotchBud runs no server that receives your requests or the agent's work. Read the privacy policy."}}, {"@type": "Question", "name": "What do I need?", "acceptedAnswer": {"@type": "Answer", "text": "A Mac on macOS 26 or later and a Claude plan that includes Claude Code, like Claude Pro or Max. It's made for MacBooks with a notch. On an external display it sits at the top edge of the screen."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a Skydive for Claude?", "acceptedAnswer": {"@type": "Answer", "text": "That's what NotchBud is built for: Claude Code, on your own Claude account, that sees and uses your Mac. You talk to it from the notch by holding fn, or type in the Ask bar."}}, {"@type": "Question", "name": "Can I use it in Europe?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. NotchBud works wherever you can use Claude Code. It's a direct download for Macs on macOS 26 or later, signed and notarized by Apple."}}, {"@type": "Question", "name": "Do I need another AI subscription?", "acceptedAnswer": {"@type": "Answer", "text": "No. NotchBud runs on your own Claude plan, so requests count toward it like any Claude Code session. NotchBud itself starts with 7 days free, then €5 a month, €39 a year or €129 once. Subscribe before 17 January and the year is €29, for as long as you stay subscribed."}}, {"@type": "Question", "name": "Does NotchBud see my work?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your requests go from Claude Code on your Mac to Anthropic, under your own Claude account. NotchBud runs no server that receives your requests or the agent's work. Read the privacy policy."}}, {"@type": "Question", "name": "What do I need?", "acceptedAnswer": {"@type": "Answer", "text": "A Mac on macOS 26 or later and a Claude plan that includes Claude Code, like Claude Pro or Max. It's made for MacBooks with a notch. On an external display it sits at the top edge of the screen."}}]}
 </script>
 <style>
   :root { --ink: #0a0a0a; --muted: #6b6b70; --line: #ececec; --soft: #f5f5f5; --lav: #a7a6ce; --lavsoft: #eeedf8; --sagesoft: #e7eee2; --plum: #1d1622; --ease: cubic-bezier(.16, 1, .3, 1); }
@@ -75,14 +75,10 @@
   .cap { background: #fff; padding: 30px 28px 32px; }
   .cap .ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; }
   .cap .ic svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .cap:nth-child(1) .ic { background: #ea4335; } .cap:nth-child(2) .ic { background: #e3862f; } .cap:nth-child(3) .ic { background: #8c86d6; }
+  .cap:nth-child(1) .ic { background: #ea4335; } .cap:nth-child(2) .ic { background: #6e62c9; } .cap:nth-child(3) .ic { background: #8c86d6; }
   .cap h3 { font-size: 21px; letter-spacing: -.02em; margin-top: 18px; }
   .cap p { color: var(--muted); margin-top: 6px; font-size: 15.5px; }
   /* Same idea band */
-  .band { position: relative; isolation: isolate; padding-top: 110px; padding-bottom: 120px; color: #fff; }
-  .band::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: radial-gradient(700px 500px at 50% 0%, rgba(167,166,206,.30), transparent 70%), var(--plum); }
-  .band .kicker { color: var(--lav); }
-  .band .lead { color: rgba(255,255,255,.72); }
   /* FAQ */
   .faq { max-width: 720px; margin: 48px auto 0; text-align: left; }
   .faq details { border-bottom: 1px solid var(--line); }
@@ -92,7 +88,7 @@
   .faq details[open] summary::after { transform: rotate(45deg); }
   .faq p { color: var(--muted); padding: 0 36px 22px 0; font-size: 16.5px; }
   .faq a { text-decoration: underline; text-underline-offset: 2px; }
-  .end { background: var(--sagesoft); border-radius: 32px; padding: 72px 48px; }
+  .end { background: var(--soft); border-radius: 32px; padding: 72px 48px; }
   .end .trust { color: var(--muted); }
   footer { margin-top: 130px; border-top: 1px solid var(--line); }
   .foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding-top: 28px; padding-bottom: 16px; font-size: 14px; color: var(--muted); }
@@ -113,7 +109,6 @@
     .cmp .h > div:nth-child(1) { display: none; }
     .cmp .h > div:nth-child(2) { margin-top: 12px; }
     .cmp .h > div:nth-child(3) { margin-top: 12px; }
-    .band { padding-top: 84px; padding-bottom: 92px; }
     .end { padding: 56px 22px; border-radius: 24px; }
   }
 </style>
@@ -132,7 +127,7 @@
       <a class="btn" href="/NotchBud.dmg"><svg class="apple" viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.7-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg> Download for macOS</a>
       <a class="btn ghost" href="/">See NotchBud</a>
     </div>
-    <p class="trust">7 days free<span>·</span>No card, no account<span>·</span>Then from&nbsp;€9&nbsp;a&nbsp;month</p>
+    <p class="trust">7 days free<span>·</span>No card, no account<span>·</span>Then from&nbsp;€5&nbsp;a&nbsp;month</p>
   </div>
 </header>
 
@@ -144,7 +139,7 @@
     <div class="r" role="row"><div role="rowheader">The AI</div><div role="cell">Claude, through Claude Code</div><div role="cell">ChatGPT</div></div>
     <div class="r" role="row"><div role="rowheader">Plan you need</div><div role="cell">A Claude plan with Claude Code, like Pro or Max</div><div role="cell">ChatGPT Pro or Business Premium</div></div>
     <div class="r" role="row"><div role="rowheader">Europe, UK and Switzerland</div><div role="cell">Available</div><div role="cell">Not yet for Pro users</div></div>
-    <div class="r" role="row"><div role="rowheader">Price</div><div role="cell">7 days free, then from €9 a month, or €199 once. AI usage runs on your Claude plan</div><div role="cell">Part of your ChatGPT plan, with weekly usage limits</div></div>
+    <div class="r" role="row"><div role="rowheader">Price</div><div role="cell">7 days free, then from €5 a month, or €129 once. AI usage runs on your Claude plan</div><div role="cell">Part of your ChatGPT plan, with weekly usage limits</div></div>
     <div class="r" role="row"><div role="rowheader">Where it lives</div><div role="cell">Your MacBook's notch, next to today's calendar and your to-dos</div><div role="cell">The ChatGPT desktop app</div></div>
     <div class="r" role="row"><div role="rowheader">How you start it</div><div role="cell">Hold fn and talk, type, or drop a to-do on the Ask bar</div><div role="cell">The Skydive icon, the Dock or a keyboard shortcut</div></div>
     <div class="r" role="row"><div role="rowheader">Risky steps</div><div role="cell">Never types passwords, pays, sends, posts or deletes on its own. It leaves those steps to you</div><div role="cell">Asks for your review before certain actions, like sending a message or permanently deleting files</div></div>
@@ -187,7 +182,7 @@
   <div class="faq">
     <details><summary>Is there a Skydive for Claude?</summary><p>That's what NotchBud is built for: Claude Code, on your own Claude account, that sees and uses your Mac. You talk to it from the notch by holding fn, or type in the Ask bar.</p></details>
     <details><summary>Can I use it in Europe?</summary><p>Yes. NotchBud works wherever you can use Claude Code. It's a direct download for Macs on macOS 26 or later, signed and notarized by Apple.</p></details>
-    <details><summary>Do I need another AI subscription?</summary><p>No. NotchBud runs on your own Claude plan, so requests count toward it like any Claude Code session. NotchBud itself starts with 7 days free, then €9 a month, €79 a year or €199 once. Subscribe before 17 January and the year is €49, for as long as you stay subscribed.</p></details>
+    <details><summary>Do I need another AI subscription?</summary><p>No. NotchBud runs on your own Claude plan, so requests count toward it like any Claude Code session. NotchBud itself starts with 7 days free, then €5 a month, €39 a year or €129 once. Subscribe before 17 January and the year is €29, for as long as you stay subscribed.</p></details>
     <details><summary>Does NotchBud see my work?</summary><p>No. Your requests go from Claude Code on your Mac to Anthropic, under your own Claude account. NotchBud runs no server that receives your requests or the agent's work. Read the <a href="/privacy.html">privacy policy</a>.</p></details>
     <details><summary>What do I need?</summary><p>A Mac on macOS 26 or later and a Claude plan that includes Claude Code, like Claude Pro or Max. It's made for MacBooks with a notch. On an external display it sits at the top edge of the screen.</p></details>
   </div>
@@ -197,7 +192,7 @@
   <div class="end">
     <h2>Try it on your Mac.</h2>
     <div class="cta"><a class="btn" href="/NotchBud.dmg"><svg class="apple" viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.7-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg> Download for macOS</a></div>
-    <p class="trust">7 days free<span>·</span>No card, no account<span>·</span>Then <s>€79</s>&nbsp;€49&nbsp;a&nbsp;year</p>
+    <p class="trust">7 days free<span>·</span>No card, no account<span>·</span>Then <s>€39</s>&nbsp;€29&nbsp;a&nbsp;year</p>
   </div>
 </section>
 
