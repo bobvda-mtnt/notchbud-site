@@ -400,19 +400,16 @@
   .hk .glyph { height: 64px; display: flex; align-items: center; }
   .hk h3 { font-size: 21px; letter-spacing: -.02em; margin-top: 20px; }
   .hk p { color: var(--muted); margin-top: 6px; font-size: 15.5px; }
-  .kc { position: relative; width: 68px; height: 56px; border-radius: 11px; background: #fff; border: 1px solid #d9d9de; box-shadow: 0 2px 0 #d9d9de; color: #3a3a3f; }
+  .kc { position: relative; width: 76px; height: 56px; border-radius: 11px; background: #fff; border: 1px solid #d9d9de; box-shadow: 0 2px 0 #d9d9de; color: #3a3a3f; }
   .kc i { position: absolute; top: 6px; right: 10px; font-style: normal; font-size: 15px; }
   .kc em { position: absolute; bottom: 7px; left: 10px; font-style: normal; font-size: 12px; font-weight: 500; }
   .kc.fn { width: 56px; display: grid; place-items: center; }
-  .kc.sp { width: 104px; }
-  .kplus { margin: 0 9px; color: var(--muted); font-size: 16px; }
   .kc.fn b { font-size: 17px; font-weight: 600; }
   .scr { position: relative; width: 120px; height: 56px; border: 1px solid #d9d9de; border-bottom: 0; border-radius: 12px 12px 0 0; overflow: hidden; }
   .scr .nt { position: absolute; top: -1px; left: 50%; width: 44px; height: 13px; margin-left: -22px; background: #000; border-radius: 0 0 7px 7px; }
   .scr .ptr { position: absolute; left: 57px; top: 30px; width: 13px; height: 18px; fill: #6e62c9; stroke: #fff; stroke-width: 1.2; animation: hkpush 2.4s var(--ease) infinite; }
   @keyframes hkpush { 0%, 15% { transform: translateY(0); } 45%, 70% { transform: translateY(-15px); } 100% { transform: translateY(0); } }
   .hk-note { margin-top: 26px; font-size: 14px; color: var(--muted); }
-  @media (min-width: 761px) and (max-width: 1000px) { .kc.sp { width: 76px; } }
   @media (max-width: 760px) { .hk { grid-template-columns: 1fr; } }
   @media (prefers-reduced-motion: reduce) { .scr .ptr { animation: none; } }
 
@@ -692,9 +689,9 @@
   <p class="lead">Three quick ways in, from any app.</p>
   <div class="hk">
     <div>
-      <div class="glyph" aria-hidden="true"><span class="kc"><i>⌃</i><em>control</em></span><span class="kplus">+</span><span class="kc sp"><em>space</em></span></div>
-      <h3>Press ⌃ Space</h3>
-      <p>Type a to-do, press Return, and it's on your list.</p>
+      <div class="glyph" aria-hidden="true"><span class="kc"><i>⌃</i><em>control</em></span></div>
+      <h3>Tap Control</h3>
+      <p>Type the to-do, press Return. It's on your list and the notch closes.</p>
     </div>
     <div>
       <div class="glyph" aria-hidden="true"><span class="kc fn"><b>fn</b></span></div>
@@ -707,7 +704,7 @@
       <p>Move the mouse up against the notch and it opens.</p>
     </div>
   </div>
-  <p class="hk-note">Another app already uses fn or ⌃ Space? Switch either off in Settings &gt; Hotkeys.</p>
+  <p class="hk-note">Another app already uses fn or Control? Switch either off in Settings &gt; Hotkeys.</p>
 </section>
 
 <section id="does" class="wrap centered">
