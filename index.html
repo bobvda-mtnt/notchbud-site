@@ -27,7 +27,7 @@
 "keywords":"Claude Code companion, AI agent for Mac, notch app, MacBook notch productivity, voice control Mac, Mac automation, computer use agent",
 "featureList":["Hold fn to talk to an AI agent","Works in Chrome and Mac apps","Calendar and to-dos in the notch","iPhone companion over iCloud","Runs on your own Claude account"],
 "url":"https://notchbud.com","downloadUrl":"https://notchbud.com/NotchBud.dmg",
-"offers":{"@type":"Offer","price":"29.00","priceCurrency":"EUR"},
+"offers":{"@type":"Offer","price":"29.00","priceCurrency":"EUR","priceValidUntil":"2027-01-17"},
 "author":{"@type":"Person","name":"Bob Van den Audenaerde"}}
 </script>
 <script type="application/ld+json">
@@ -125,18 +125,26 @@
   .nb .acts span.yes { background: #fff; color: #000; }
 
   /* ===== Hero ===== */
-  .hero { position: relative; text-align: center; }
+  .hero { position: relative; text-align: center;
+    /* The NotchBud wash: lavender into sage, fading to white by the end of the hero */
+    background: linear-gradient(180deg, #a6a4c8 0%, #aeb5c5 22%, #c6d3c4 42%, #d5e1cf 54%, #e9ece5 70%, #f7f8f5 86%, #fff 100%); }
   .stage { position: relative; height: 374px; }
   .notch {
     position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-    width: 186px; height: 32px; background: #000; border-radius: 0 0 12px 12px;
-    transition: width .32s cubic-bezier(.3,.9,.4,1), height .32s cubic-bezier(.3,.9,.4,1), border-radius .32s cubic-bezier(.3,.9,.4,1);
+    width: 186px; height: 32px; border-radius: 0 0 12px 12px;
+    /* Like the app: solid black when closed (it is hardware); open, the base turns to
+       frosted glass while the veil keeps the top black and dissolves downward. */
+    background-color: #000;
+    background-image: linear-gradient(180deg, #000 0%, #000 12%, rgba(0,0,0,.55) 30%, rgba(0,0,0,.12) 48%, rgba(0,0,0,0) 62%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%); backdrop-filter: blur(28px) saturate(160%);
+    transition: width .32s cubic-bezier(.3,.9,.4,1), height .32s cubic-bezier(.3,.9,.4,1), border-radius .32s cubic-bezier(.3,.9,.4,1), background-color .32s ease;
     z-index: 10;
   }
   .notch.open {
     width: min(560px, calc(100vw - 24px)); border-radius: 0 0 28px 28px;
-    transition: width .42s var(--spring), height .42s var(--spring), border-radius .42s var(--spring);
-    box-shadow: 0 30px 80px rgba(0,0,0,.18), 0 6px 20px rgba(0,0,0,.1);
+    transition: width .42s var(--spring), height .42s var(--spring), border-radius .42s var(--spring), background-color .42s ease;
+    background-color: rgba(13,13,17,.52);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.09), inset 0 0 0 1px rgba(255,255,255,.05), 0 44px 110px rgba(15,15,25,.3), 0 8px 30px rgba(15,15,25,.16);
   }
   /* concave fillets where the notch meets the top edge */
   .notch::before, .notch::after { content: ""; position: absolute; top: 0; width: 12px; height: 12px; }
@@ -168,6 +176,7 @@
   .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
   .trust { font-size: 14px; color: var(--muted); margin-top: 16px; }
   .trust span { margin: 0 8px; opacity: .5; }
+  .trust em { font-style: normal; }
 
   /* ===== Section heads ===== */
   .kicker { font-size: 14px; font-weight: 600; color: var(--muted); }
@@ -266,6 +275,16 @@
   .price.main .btn.ghost:hover { background: rgba(255,255,255,.22); }
   .price .fine { font-size: 13px; margin-top: 14px; color: var(--muted); }
   .price.main .fine { color: rgba(255,255,255,.5); }
+  /* Same footer height in both cards so their buttons line up */
+  .price .pfoot { margin-top: 14px; min-height: 43px; }
+  .price .pfoot .fine { margin-top: 0; }
+  .price .pfoot .fine + .fine { margin-top: 4px; }
+  .price .fine a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .price.main .fine a:hover { color: #fff; }
+  .price .then s, .trust s { opacity: .55; }
+  .price.main h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .price h3 .founding { font-style: normal; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+    background: rgba(255, 196, 92, .16); color: #ffc45c; white-space: nowrap; }
 
   /* ===== FAQ ===== */
   .faq { max-width: 720px; margin: 48px auto 0; text-align: left; }
@@ -361,6 +380,8 @@
     .caps { grid-template-columns: 1fr; }
     .safe { padding: 56px 22px; border-radius: 24px; }
     .price { padding: 30px 24px; }
+    .trust .sep-then { display: none; }
+    .trust .then-note { display: block; margin-top: 4px; }
     .bullets div { flex-direction: column; gap: 2px; }
     .fnhint { font-size: 13px; }
   }
@@ -412,7 +433,7 @@
       <a class="btn" href="/NotchBud.dmg"><svg class="apple" viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.7-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg> Download for macOS</a>
       <a class="btn ghost" href="#how">See how it works</a>
     </div>
-    <p class="trust">7 days free<span>·</span>No card, no account<span>·</span>Then €29 once</p>
+    <p class="trust">7 days free<span>·</span>No card, no account<span class="sep-then">·</span><em class="then-note">Then <s>€49</s> €29 once, founding price until 17 January</em></p>
   </div>
 </header>
 
@@ -552,9 +573,9 @@
   <p class="lead">No subscription. Your AI usage runs on your own Claude plan.</p>
   <div class="prices">
     <div class="price main">
-      <h3>NotchBud for Mac</h3>
+      <h3>NotchBud for Mac <em class="founding">Founding price until 17 January</em></h3>
       <div class="big">7 days free</div>
-      <div class="then">Then €29 once to unlock it for good.</div>
+      <div class="then">Then <s>€49</s> €29 once to unlock it for good.</div>
       <ul>
         <li>Everything on during the trial, no card, no account</li>
         <li>Calendar and to-dos stay free after the trial</li>
@@ -565,7 +586,10 @@
         <a class="btn" href="/NotchBud.dmg"><svg class="apple" viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.7-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg> Download for macOS</a>
         <a class="btn ghost" href="https://buy.polar.sh/polar_cl_a6LL1vbPlXafFiHld67d20UAyIfV7MwnfmJzQ2iKwUq">Unlock for €29</a>
       </div>
+      <div class="pfoot">
+      <div class="fine">For a team: <a href="https://buy.polar.sh/polar_cl_Z1j5dQLb9O11YFBnzfkEOUbsxl6vD185kLR4Z1fUX9A">5 Macs for €179</a></div>
       <div class="fine">Requires macOS 26 and a Claude plan that includes Claude Code.</div>
+      </div>
     </div>
     <div class="price">
       <h3>iPhone companion</h3>
@@ -577,7 +601,7 @@
         <li>See answers when you're away from your desk</li>
       </ul>
       <div class="btns"><a class="btn ghost" href="https://apps.apple.com/app/id6810383700">View on the App Store</a></div>
-      <div class="fine">Works together with NotchBud for Mac.</div>
+      <div class="pfoot"><div class="fine">Works together with NotchBud for Mac.</div></div>
     </div>
   </div>
 </section>
@@ -592,7 +616,7 @@
     <details><summary>Does it cost extra AI usage?</summary><p>NotchBud runs on your own Claude account, so requests count toward your Claude plan like any Claude Code session. NotchBud adds no AI fees.</p></details>
     <details><summary>Why does it need Accessibility, Microphone and Screen Recording?</summary><p>Microphone for hold fn and talk. Accessibility to read the fn key, dictate into fields and click and type for the agent. Screen Recording so it can see the app it's working in. You can turn each one off in System Settings.</p></details>
     <details><summary>Can it do something I didn't want?</summary><p>It never types a password, pays, sends, posts or deletes on its own. It stops at those steps and leaves them to you. You see everything it's running in the notch and can stop it there.</p></details>
-    <details><summary>What happens after the 7 days?</summary><p>The agent pauses until you unlock NotchBud for €29, once. Your calendar and to-dos keep working for free.</p></details>
+    <details><summary>What happens after the 7 days?</summary><p>The agent pauses until you unlock NotchBud for €29, once. That's the founding price until 17 January, then €49. Your calendar and to-dos keep working for free.</p></details>
     <details><summary>Is it on the Mac App Store?</summary><p>No. The Mac app is a direct download, signed with a Developer ID and notarized by Apple. That's what lets it work across your other apps.</p></details>
     <details><summary>Is there an iPhone app?</summary><p>Yes, a companion app on the App Store for €3.99. Approve Needs you cards, send requests and read answers from anywhere. It works with NotchBud for Mac.</p></details>
   </div>
